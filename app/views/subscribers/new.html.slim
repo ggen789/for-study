@@ -1,0 +1,14 @@
+h1 購読登録
+
+= form_with model: @subscriber do |f|
+  - if @subscriber.errors.any?
+    ul
+      - @subscriber.errors.full_messages.each do |message|
+        li = message
+  div
+    = f.label :name, "名前"
+    = f.text_field :name
+  div
+    = f.label :email, "メールアドレス"
+    = f.email_field :email
+  = f.submit "登録する"

@@ -1,0 +1,21 @@
+= form_with model: news_article do |f|
+  - if news_article.errors.any?
+    .errors
+      p = "#{news_article.errors.count} 件のエラーがあります。"
+      ul
+        - news_article.errors.full_messages.each do |message|
+          li = message
+
+  div
+    = f.label :shop_id, "お店"
+    = f.collection_select :shop_id, shops, :id, :display_name, prompt: "選択してください"
+
+  div
+    = f.label :title, "タイトル"
+    = f.text_field :title
+
+  div
+    = f.label :body, "本文"
+    = f.text_area :body, rows: 8
+
+  = f.submit "保存する"

@@ -1,0 +1,24 @@
+- content_for :title, @shop.name
+
+h1 = @shop.display_name
+p = @shop.category&.name
+p = "#{rating_stars(@shop)} #{@shop.rating}"
+p = @shop.description
+
+h2 このお店のニュース
+- if @news_articles.any?
+  ul
+    - @news_articles.each do |article|
+      li
+        = link_to article.title, news_article_path(article)
+        span = " #{format_date(article.published_at)}"
+- else
+  p まだニュースがありません。
+
+h2 最近のレビュー
+- @recent_reviews.each do |review|
+  .review
+    p = "★#{review.score}"
+    p = review.comment
+
+= link_to "一覧へ戻る", shops_path
