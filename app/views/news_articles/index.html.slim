@@ -1,0 +1,10 @@
+h1 ニュース一覧
+
+- @news_articles.each do |article|
+  article
+    h2 = link_to article.title, news_article_path(article)
+    p = article.shop&.name
+    p = article.summary
+    p = format_date(article.published_at)
+
+= link_to "新しい記事を作る", new_news_article_path

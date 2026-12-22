@@ -1,0 +1,9 @@
+article.shop
+  h2 = link_to shop.display_name, shop_path(shop)
+  p.category = shop.category&.name
+  p.rating
+    = rating_stars(shop)
+    = " #{shop.rating}（#{shop.review_count}件）"
+  span.label = popularity_label(shop)
+  - if shop.description.present?
+    p = shop.description

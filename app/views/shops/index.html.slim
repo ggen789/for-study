@@ -1,0 +1,12 @@
+- content_for :title, "人気店一覧"
+
+h1 人気店一覧
+
+- if @areas.present?
+  p = "エリア: #{@areas.join(' / ')}"
+
+- if @shops.any?
+  .shop-list
+    = render @shops
+- else
+  p まだ人気店が登録されていません。

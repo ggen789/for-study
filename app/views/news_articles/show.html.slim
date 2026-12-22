@@ -1,0 +1,9 @@
+h1 = @news_article.title
+p = @news_article.shop&.display_name
+p = format_date(@news_article.published_at)
+div = simple_format(@news_article.body)
+
+- unless @news_article.published?
+  = button_to "公開して配信する", publish_news_article_path(@news_article), method: :post
+
+= link_to "ニュース一覧へ", news_articles_path
